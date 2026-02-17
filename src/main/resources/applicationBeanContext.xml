@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+<!--   annotations ke basis par kar rhe -->
+<!--    <bean id="myBean" class="com.example.demo.GreetingService">-->
+<!--        <property name="isolation">-->
+<!--            <bean id="java.sql.Connection.TRANSACTION_SERIALIZABLE"-->
+<!--                  class="org.springframework.beans.factory.config.FieldRetrievingFactoryBean" />-->
+<!--        </property>-->
+<!--    </bean>-->
+
+<!--   Challenge wala bean -->
+    <bean id = "InstagramNotificationService" class="com.example.challenge.InstagramNotificationService">
+    </bean>
+
+    <bean id = "EmailNotificationService" class="com.example.challenge.EmailNotificationService">
+    </bean>
+
+    <bean id = "UserServiceInstagram" class="com.example.challenge.UserService">
+        <constructor-arg ref="InstagramNotificationService" />
+<!--        <property name="notificationService" ref="InstagramNotificationService"></property>-->
+    </bean>
+
+    <bean id = "UserServiceEmail" class="com.example.challenge.UserService">
+        <constructor-arg ref="EmailNotificationService" />
+    </bean>
+
+<!--Setter injection ke case mei property use hota hai -->
+<!--Constructor injection ke case mei constructor-arg-->
+
+<!-- Note :: this file not use for this project:-->
+</beans>
+
